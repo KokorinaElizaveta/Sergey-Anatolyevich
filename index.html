@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+
+    <style type="text/css">
+      @tailwind base;
+      @tailwind components;
+      @tailwind utilities;
+      
+    
+      .custom-border {
+        background-color: #fafafa;
+        box-shadow: inset 0px 0px 0px 10px #ffd700, inset 0px 0px 0px 15px #ffffff, inset 0px 0px 0px 20px #ffd700;
+        padding: 1rem;
+        border-radius: 1rem;
+        min-width: fit-content;
+      }
+
+      
+      body {
+        overflow-x: hidden;
+      }
+    </style>
+</head>
+
+<body class="bg-gray-100 font-sans antialiased text-center py-12">
+<div x-data="{ showCongratulations: false }" class="relative max-w-md mx-auto px-6">
+    <button 
+        @click="
+            showCongratulations = true;
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#FFD700', '#FFA500', '#FFC0CB']
+            });
+        "
+        class="inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg shadow transition duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 mb-4">
+        Нажмите сюда!
+    </button>
+
+    <div x-show.transition.in="showCongratulations" class="mt-6 custom-border shadow-lg relative overflow-hidden">
+        <h1 class="text-3xl font-semibold tracking-widest uppercase leading-tight text-red-600">С наступающим Днём Защитника Отечества!</h1>
+        
+        <p class="mt-4 text-lg text-gray-700">
+            <strong>Дорогой Сергей Анатольевич!</strong><br /><br />
+            От всей души поздравляем вас с наступающим праздником!<br /><br />
+            
+            Пусть мужество и сила духа будут вашими верными спутниками.<br />
+            Пусть ваш профессиональный путь будет удобен, интересен<br /><br />
+            
+           и всегда ведёт к успешным deploy-ам, новым достижениям<br />
+           и вдохновляющим проектам!
+           <br /><br/>
+           <strong>От группы ИС-2-61</strong><br/>
+            
+          
+    </div>
+
+
+    <button 
+        x-show="showCongratulations"
+        @click="showCongratulations = false;"
+        class="inline-block bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg shadow transition duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 mt-4">
+        Закрыть
+    </button>
+</div>
+</body>
+</html>
